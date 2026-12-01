@@ -20,9 +20,13 @@ MAX_CHARS = 200
 
 
 def validate_entry(text):
-    """Competition gate: the entry must be 1-200 characters."""
+    """Competition gate: the entry must be 1-200 characters, one line."""
     if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError("entry must be 1-200 chars, got %d" % len(text))
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
     return text
 
 
